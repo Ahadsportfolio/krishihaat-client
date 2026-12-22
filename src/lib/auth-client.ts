@@ -3,7 +3,7 @@
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 
-const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+const authUrl = process.env.NEXT_PUBLIC_AUTH_URL?.trim().replace(/\/+$/, "");
 if (!authUrl) {
   throw new Error("NEXT_PUBLIC_AUTH_URL must be configured");
 }

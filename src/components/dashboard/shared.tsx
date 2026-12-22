@@ -114,7 +114,7 @@ export function FormField({
   return <label className={`form-control w-full ${className}`}><span className="label-text mb-1.5 font-semibold">{label}</span>{children}</label>;
 }
 
-export const inputClass = "input input-bordered w-full rounded-xl border-border bg-white";
-export const selectClass = "select select-bordered w-full rounded-xl border-border bg-white";
+export const inputClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
+export const selectClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
 export const textareaClass = "textarea textarea-bordered min-h-28 w-full rounded-xl border-border bg-white";
 export const tableHeadClass = "bg-emerald-50 text-xs font-bold uppercase tracking-wide text-slate";

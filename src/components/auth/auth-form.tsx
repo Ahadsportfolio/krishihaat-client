@@ -11,6 +11,10 @@ import { districts } from "@/lib/districts";
 
 type AuthFormProps = { mode: "login" | "register" };
 
+const fieldClass = "flex flex-col gap-1.5 w-full";
+const inputClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
+const selectClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
+
 function safeRedirect(value: string | null) {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : null;
 }
@@ -128,13 +132,20 @@ export function AuthForm({ mode }: AuthFormProps) {
             <div className="my-5 flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-border" />OR CONTINUE WITH EMAIL<span className="h-px flex-1 bg-border" /></div>
           </>
         )}
-        <form onSubmit={submit} className="space-y-4">
-          {isRegister && <>
-            <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Full name</span><input className="input input-bordered rounded-xl border-border" required autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} /></label>
-          </>}
-          <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Email address</span><input className="input input-bordered rounded-xl border-border" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-          <label className="form-control w-full"><span className="label-text mb-1.5 flex items-center gap-2 font-semibold">Password {!isRegister && <LockKeyhole size={14} className="text-muted" />}</span><input className="input input-bordered rounded-xl border-border" type="password" required autoComplete={isRegister ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-          {isRegister && <div className="rounded-xl bg-slate-50 p-3">
+        <form onSubmit={submit} className={isRegister ? "grid grid-cols-1 sm:grid-cols-2 gap-4" : "flex flex-col gap-4"}>
+          {isRegister && <div className={fieldClass}>
+            <label htmlFor="auth-name" className="font-semibold">Full name</label>
+            <input id="auth-name" className={inputClass} required autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} />
+          </div>}
+          <div className={fieldClass}>
+            <label htmlFor="auth-email" className="font-semibold">Email address</label>
+            <input id="auth-email" className={inputClass} type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+          </div>
+          <div className={isRegister ? `${fieldClass} col-span-full` : fieldClass}>
+            <label htmlFor="auth-password" className="flex items-center gap-2 font-semibold">Password {!isRegister && <LockKeyhole size={14} className="text-muted" />}</label>
+            <input id="auth-password" className={inputClass} type="password" required autoComplete={isRegister ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} />
+          </div>
+          {isRegister && <div className="col-span-full rounded-xl bg-slate-50 p-3">
             <p className="text-xs font-semibold text-slate">Password must have:</p>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
               {[
@@ -146,13 +157,26 @@ export function AuthForm({ mode }: AuthFormProps) {
             {submitted && !passwordValid && <p className="mt-2 text-xs font-semibold text-rose-800">Please meet all password requirements.</p>}
           </div>}
           {isRegister && <>
-            <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Phone number</span><input className="input input-bordered rounded-xl border-border" type="tel" required minLength={5} maxLength={30} autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} /></label>
-            <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">District</span><select className="select select-bordered rounded-xl border-border" required value={district} onChange={(event) => setDistrict(event.target.value)}><option value="">Choose your district</option>{districts.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Account type</span><select className="select select-bordered rounded-xl border-border" value={role} onChange={(event) => setRole(event.target.value === "operator" ? "operator" : "user")}><option value="user">User (Buyer)</option><option value="operator">Operator (Farmer group)</option></select></label>
-            {role === "operator" && <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Farm / group name</span><input className="input input-bordered rounded-xl border-border" required value={farmName} onChange={(event) => setFarmName(event.target.value)} />{submitted && !farmName.trim() && <span className="mt-1 text-xs text-rose-800">Farm or group name is required for operators.</span>}</label>}
+            <div className={`${fieldClass} col-span-full`}>
+              <label htmlFor="auth-phone" className="font-semibold">Phone number</label>
+              <input id="auth-phone" className={inputClass} type="tel" required minLength={5} maxLength={30} autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} />
+            </div>
+            <div className={fieldClass}>
+              <label htmlFor="auth-district" className="font-semibold">District</label>
+              <select id="auth-district" className={selectClass} required value={district} onChange={(event) => setDistrict(event.target.value)}><option value="">Choose your district</option>{districts.map((item) => <option key={item}>{item}</option>)}</select>
+            </div>
+            <div className={fieldClass}>
+              <label htmlFor="auth-role" className="font-semibold">Account type</label>
+              <select id="auth-role" className={selectClass} value={role} onChange={(event) => setRole(event.target.value === "operator" ? "operator" : "user")}><option value="user">User (Buyer)</option><option value="operator">Operator (Farmer group)</option></select>
+            </div>
+            {role === "operator" && <div className={`${fieldClass} col-span-full`}>
+              <label htmlFor="auth-farm-name" className="font-semibold">Farm / group name</label>
+              <input id="auth-farm-name" className={inputClass} required value={farmName} onChange={(event) => setFarmName(event.target.value)} />
+              {submitted && !farmName.trim() && <span className="text-xs text-rose-800">Farm or group name is required for operators.</span>}
+            </div>}
           </>}
-          {formError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-900">{formError}</p>}
-          <button type="submit" disabled={submitting} className="btn min-h-12 w-full rounded-full border-0 bg-emerald text-white hover:bg-emerald-dark">{submitting ? <span className="loading loading-spinner" /> : isRegister ? "Create account" : "Sign in"}</button>
+          {formError && <p role="alert" className={`${isRegister ? "col-span-full" : ""} rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-900`}>{formError}</p>}
+          <button type="submit" disabled={submitting} className={`btn min-h-12 w-full rounded-full border-0 bg-emerald text-white hover:bg-emerald-dark ${isRegister ? "col-span-full" : ""}`}>{submitting ? <span className="loading loading-spinner" /> : isRegister ? "Create account" : "Sign in"}</button>
         </form>
         <p className="mt-6 text-center text-sm text-muted">{isRegister ? "Already have an account?" : "New to KrishiHaat?"}{" "}<Link href={isRegister ? "/login" : "/register"} className="font-bold text-emerald hover:underline">{isRegister ? "Sign in" : "Create an account"}</Link></p>
       </section>
