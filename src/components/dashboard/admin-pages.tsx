@@ -5,7 +5,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { Banknote, Boxes, Pencil, Plus, ShieldCheck, Trash2, Users } from "lucide-react";
 import {
-  Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { useAuth } from "@/components/providers/auth-provider";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
@@ -60,11 +60,13 @@ export function AdminOverview() {
               <div className="h-[320px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stats.revenueByCategory} margin={{ top: 12, right: 12, left: 8, bottom: 8 }}>
-                    <CartesianGrid stroke="#e4e9e3" strokeDasharray="4 4" vertical={false} />
-                    <XAxis dataKey="category" tick={{ fill: "#526159", fontSize: 12 }} tickLine={false} axisLine={false} />
-                    <YAxis tick={{ fill: "#526159", fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(value: number) => value >= 1000 ? `${Math.round(value / 1000)}k` : String(value)} />
-                    <Tooltip formatter={(value) => [formatBDT(Number(value)), "Revenue"]} contentStyle={{ borderRadius: 16, borderColor: "#dce4dc" }} />
-                    <Bar dataKey="revenue" name="Revenue" fill="#145b3b" radius={[8, 8, 0, 0]} maxBarSize={60} />
+                    <CartesianGrid stroke="#e5e9e2" strokeDasharray="4 4" vertical={false} />
+                    <XAxis dataKey="category" tick={{ fill: "#4d5d52", fontSize: 12 }} tickLine={false} axisLine={false} />
+                    <YAxis tick={{ fill: "#4d5d52", fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(value: number) => value >= 1000 ? `৳${Math.round(value / 1000)}k` : `৳${value}`} />
+                    <Tooltip formatter={(value) => [formatBDT(Number(value)), "Revenue"]} cursor={{ fill: "#f5f8f3" }} contentStyle={{ backgroundColor: "#fff", borderRadius: 16, border: "1px solid #e5e9e2", boxShadow: "0 12px 32px rgba(12, 41, 24, 0.12)", padding: "12px 16px" }} />
+                    <Bar dataKey="revenue" name="Revenue" radius={[8, 8, 0, 0]} maxBarSize={60}>
+                      {stats.revenueByCategory.map((entry, index) => <Cell key={entry.category} fill={index % 2 === 0 ? "#166534" : "#d97706"} />)}
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>

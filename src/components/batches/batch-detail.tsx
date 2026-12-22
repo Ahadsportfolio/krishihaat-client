@@ -94,9 +94,9 @@ export function BatchDetail() {
   return (
     <div className="container-page py-10 sm:py-14">
       <Link href="/batches" className="inline-flex items-center gap-2 text-sm font-bold text-emerald hover:text-emerald-dark"><ArrowLeft size={17} />Back to harvests</Link>
-      <div className="mt-6 grid items-start gap-9 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] xl:gap-10">
         <div>
-          <div className="relative h-72 overflow-hidden rounded-[2rem] bg-emerald-50 sm:h-[430px]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-emerald-50 sm:aspect-[16/9]">
             {batch.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={batch.image} alt={`${batch.cropName} harvest`} className="size-full object-cover" />
@@ -112,19 +112,19 @@ export function BatchDetail() {
             </div>
             <p className="mt-6 whitespace-pre-line leading-8 text-slate">{batch.description}</p>
           </div>
-          <section className="mt-8 rounded-3xl border border-border bg-white p-6">
+          <section className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm">
             <div className="flex items-end justify-between gap-3"><div><h2 className="font-display text-lg font-bold">Harvest availability</h2><p className="mt-1 text-sm text-muted">Reserve from this upcoming batch</p></div><p className="font-bold text-emerald">{batch.availableKg} <span className="font-medium text-muted">/ {batch.totalKg} kg</span></p></div>
             <progress className="progress progress-success mt-5 h-3 w-full" value={progress} max="100" aria-label={`${batch.availableKg} kg of ${batch.totalKg} kg available`} />
             <p className="mt-2 text-xs text-muted">{Math.round(progress)}% of this harvest is still available</p>
           </section>
-          <section className="mt-5 rounded-3xl border border-border bg-white p-6">
+          <section className="mt-5 rounded-2xl border border-border bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-2xl bg-amber-soft text-amber"><Sprout /></span><div><p className="text-xs font-bold uppercase tracking-wider text-muted">Harvest partner</p><h2 className="font-display text-lg font-bold">{batch.farmName || batch.operatorName}</h2></div></div>
             <p className="mt-4 text-sm leading-6 text-muted">Listed by {batch.operatorName} · {batch.district}</p>
           </section>
         </div>
 
         <aside className="lg:sticky lg:top-24">
-          <div className="rounded-[2rem] border border-border bg-white p-6 shadow-[0_16px_60px_rgba(28,54,39,0.08)] sm:p-7">
+          <div className="rounded-2xl border border-border bg-white p-6 shadow-md sm:p-7">
             <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-semibold text-muted">Price per kilogram</p><p className="mt-1 font-display text-3xl font-extrabold text-emerald">৳{batch.pricePerKg}<span className="text-base font-semibold text-muted"> / kg</span></p></div><ShieldCheck size={23} className="text-emerald" aria-label="Secure checkout" /></div>
             <div className="mt-5 flex justify-between border-t border-border pt-4 text-sm"><span className="text-muted">Minimum order</span><span className="font-bold">{batch.minOrderKg} kg</span></div>
             <div className="mt-3 flex justify-between text-sm"><span className="text-muted">Flat delivery</span><span className="font-bold">৳{batch.deliveryCharge}</span></div>
@@ -146,12 +146,12 @@ export function BatchDetail() {
                 <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Delivery district</span><select required className="select select-bordered rounded-xl border-border" value={district ?? user.district ?? ""} onChange={(event) => setDistrict(event.target.value)}><option value="">Choose a district</option>{districts.map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
                 <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Delivery address</span><textarea required minLength={3} maxLength={300} className="textarea textarea-bordered min-h-20 rounded-xl border-border" value={address ?? user.address ?? ""} onChange={(event) => setAddress(event.target.value)} placeholder="House, road, area..." /></label>
                 <label className="form-control w-full"><span className="label-text mb-1.5 font-semibold">Quantity (whole kg)</span><input required type="number" min={batch.minOrderKg} max={batch.availableKg} step={1} inputMode="numeric" className="input input-bordered rounded-xl border-border" value={quantity} onChange={(event) => setQuantity(event.target.value)} placeholder={`At least ${batch.minOrderKg} kg`} /></label>
-                <div className="rounded-2xl bg-[#f4f7f2] p-4 text-sm">
+                <div className="rounded-xl border border-border bg-[#f5f8f3] p-4 text-sm">
                   <div className="flex justify-between"><span className="text-muted">Produce</span><span>{quantityNumber > 0 ? `${quantityNumber} × ৳${batch.pricePerKg}` : "—"}</span></div>
                   <div className="mt-2 flex justify-between"><span className="text-muted">Delivery</span><span>৳{batch.deliveryCharge}</span></div>
                   <div className="mt-3 flex justify-between border-t border-border pt-3 font-extrabold"><span>Total</span><span className="text-emerald">৳{total.toLocaleString("en-BD")}</span></div>
                 </div>
-                <button type="submit" disabled={submitting || !quantity || Number(quantity) < batch.minOrderKg || Number(quantity) > batch.availableKg || !Number.isSafeInteger(Number(quantity))} className="btn min-h-12 w-full rounded-full border-0 bg-emerald text-white hover:bg-emerald-dark disabled:bg-slate-300">{submitting ? <span className="loading loading-spinner" /> : "Continue to secure payment"}</button>
+                <button type="submit" disabled={submitting || !quantity || Number(quantity) < batch.minOrderKg || Number(quantity) > batch.availableKg || !Number.isSafeInteger(Number(quantity))} className="btn min-h-12 w-full rounded-xl border-0 bg-emerald text-white hover:bg-emerald-dark disabled:bg-slate-300">{submitting ? <span className="loading loading-spinner" /> : "Continue to secure payment"}</button>
                 <p className="text-center text-xs leading-5 text-muted">Your total is recalculated securely by the server before checkout.</p>
               </form>
             )}

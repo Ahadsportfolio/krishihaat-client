@@ -12,8 +12,8 @@ import { districts } from "@/lib/districts";
 type AuthFormProps = { mode: "login" | "register" };
 
 const fieldClass = "flex flex-col gap-1.5 w-full";
-const inputClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
-const selectClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
+const inputClass = "w-full rounded-xl border border-border bg-white px-3.5 py-3 text-slate-900 transition focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/15";
+const selectClass = "w-full rounded-xl border border-border bg-white px-3.5 py-3 text-slate-900 transition focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/15";
 
 function safeRedirect(value: string | null) {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : null;
@@ -120,7 +120,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight">{isRegister ? "A better connection starts at the source." : "Your next fresh harvest is waiting."}</h1>
         <p className="mt-5 leading-7 text-white/75">{isRegister ? "Join a community bringing Bangladesh's harvests directly to the homes that love them." : "Sign in to manage your pre-orders, discover what's in season, and stay connected to your farmers."}</p>
       </aside>
-      <section className="mx-auto w-full max-w-xl rounded-[2rem] border border-border bg-white p-6 shadow-[0_18px_60px_rgba(28,54,39,0.07)] sm:p-9">
+      <section className="mx-auto w-full max-w-xl rounded-2xl border border-border bg-white p-6 shadow-md sm:p-9">
         <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald">{isRegister ? "Create an account" : "Welcome back"}</p>
         <h2 className="mt-2 font-display text-3xl font-extrabold">{isRegister ? "Join KrishiHaat" : "Sign in to KrishiHaat"}</h2>
         <p className="mt-2 text-sm leading-6 text-muted">{isRegister ? "Create a buyer or farmer-group account to get started." : "Use your email and password to continue."}</p>
@@ -128,7 +128,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
         {!isRegister && (
           <>
-            <button type="button" disabled={submitting} onClick={signInWithGoogle} className="btn mt-7 min-h-12 w-full rounded-full border-border bg-white text-slate hover:bg-slate-50"><GoogleMark />Continue with Google</button>
+            <button type="button" disabled={submitting} onClick={signInWithGoogle} className="btn mt-7 min-h-12 w-full rounded-xl border-border bg-white text-slate shadow-sm hover:border-slate-300 hover:bg-slate-50"><GoogleMark />Continue with Google</button>
             <div className="my-5 flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-border" />OR CONTINUE WITH EMAIL<span className="h-px flex-1 bg-border" /></div>
           </>
         )}
@@ -152,7 +152,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 ["At least 6 characters", passwordRules.length],
                 ["One uppercase letter", passwordRules.upper],
                 ["One lowercase letter", passwordRules.lower],
-              ].map(([label, valid]) => <span key={String(label)} className={valid ? "font-semibold text-emerald" : "text-muted"}>{valid ? "✓" : "○"} {label}</span>)}
+              ].map(([label, valid]) => <span key={String(label)} className={`rounded-full border px-2.5 py-1 ${valid ? "border-emerald/25 bg-emerald-soft font-semibold text-emerald-dark" : "border-border bg-white text-muted"}`}>{valid ? "✓" : "○"} {label}</span>)}
             </div>
             {submitted && !passwordValid && <p className="mt-2 text-xs font-semibold text-rose-800">Please meet all password requirements.</p>}
           </div>}
@@ -176,7 +176,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             </div>}
           </>}
           {formError && <p role="alert" className={`${isRegister ? "col-span-full" : ""} rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-900`}>{formError}</p>}
-          <button type="submit" disabled={submitting} className={`btn min-h-12 w-full rounded-full border-0 bg-emerald text-white hover:bg-emerald-dark ${isRegister ? "col-span-full" : ""}`}>{submitting ? <span className="loading loading-spinner" /> : isRegister ? "Create account" : "Sign in"}</button>
+          <button type="submit" disabled={submitting} className={`btn min-h-12 w-full rounded-xl border-0 bg-emerald text-white hover:bg-emerald-dark ${isRegister ? "col-span-full" : ""}`}>{submitting ? <span className="loading loading-spinner" /> : isRegister ? "Create account" : "Sign in"}</button>
         </form>
         <p className="mt-6 text-center text-sm text-muted">{isRegister ? "Already have an account?" : "New to KrishiHaat?"}{" "}<Link href={isRegister ? "/login" : "/register"} className="font-bold text-emerald hover:underline">{isRegister ? "Sign in" : "Create an account"}</Link></p>
       </section>

@@ -11,9 +11,18 @@ function XIcon() {
   );
 }
 
+const footerCategories = [
+  { label: "Seasonal fruit", value: "Fruit" },
+  { label: "Fresh vegetables", value: "Vegetable" },
+  { label: "Rice & grains", value: "Rice & Grain" },
+  { label: "Honey & dairy", value: "Honey & Dairy" },
+  { label: "Fresh fish", value: "Fish" },
+  { label: "Spices", value: "Spice" },
+];
+
 export function Footer() {
   return (
-    <footer className="mt-24 bg-[#102d21] text-white">
+    <footer className="mt-24 bg-[#0c2918] text-white">
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1.1fr]">
         <div>
           <Brand light />
@@ -32,7 +41,7 @@ export function Footer() {
         <div>
           <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white/70">From the fields</h2>
           <ul className="mt-4 space-y-3 text-sm text-white/85">
-            {["Seasonal fruit", "Fresh vegetables", "Rice & grains", "Honey & dairy", "Fish & spices"].map((category) => <li key={category}>{category}</li>)}
+            {footerCategories.map(({ label, value }) => <li key={label}><Link className="transition-colors hover:text-amber-200" href={`/batches?category=${encodeURIComponent(value)}`}>{label}</Link></li>)}
           </ul>
         </div>
         <div>

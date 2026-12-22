@@ -104,18 +104,18 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
           const active = pathname === href || (href !== `/dashboard/${user.role}` && pathname.startsWith(`${href}/`));
           return (
             <Link key={href} href={href} onClick={closeDrawer} title={collapsed ? label : undefined} aria-current={active ? "page" : undefined}
-              className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 text-sm font-semibold transition ${active ? "bg-white text-emerald" : "text-white/75 hover:bg-white/10 hover:text-white"} ${collapsed ? "justify-center" : ""}`}>
+              className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active ? "bg-emerald-100 text-emerald-950 shadow-sm" : "text-white/80 hover:bg-white/10 hover:text-white"} ${collapsed ? "justify-center" : ""}`}>
               <Icon size={19} aria-hidden="true" />{!collapsed && <span>{label}</span>}
             </Link>
           );
         })}
         <Link href="/dashboard/profile" onClick={closeDrawer} title={collapsed ? "Profile" : undefined} aria-current={pathname === "/dashboard/profile" ? "page" : undefined}
-          className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 text-sm font-semibold transition ${pathname === "/dashboard/profile" ? "bg-white text-emerald" : "text-white/75 hover:bg-white/10 hover:text-white"} ${collapsed ? "justify-center" : ""}`}>
+          className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${pathname === "/dashboard/profile" ? "bg-emerald-100 text-emerald-950 shadow-sm" : "text-white/80 hover:bg-white/10 hover:text-white"} ${collapsed ? "justify-center" : ""}`}>
           <CircleUserRound size={19} aria-hidden="true" />{!collapsed && <span>Profile</span>}
         </Link>
       </nav>
       <div className="border-t border-white/10 p-3">
-        <Link href="/" title={collapsed ? "Back to Home" : undefined} onClick={closeDrawer} className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 text-sm font-semibold text-white/75 hover:bg-white/10 hover:text-white ${collapsed ? "justify-center" : ""}`}>
+        <Link href="/" title={collapsed ? "Back to Home" : undefined} onClick={closeDrawer} className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white ${collapsed ? "justify-center" : ""}`}>
           <ArrowLeft size={18} aria-hidden="true" />{!collapsed && <span>Back to Home</span>}
         </Link>
       </div>
@@ -123,16 +123,16 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f8f4]">
-      <aside className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#103f2c] text-white transition-[width] duration-200 lg:flex ${collapsed ? "w-[76px]" : "w-[270px]"}`}>
+    <div className="min-h-screen bg-background">
+      <aside className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#0c2918] text-white transition-[width] duration-200 lg:flex ${collapsed ? "w-[76px]" : "w-[270px]"}`}>
         {sideBar}
       </aside>
       {drawerOpen && <button className="fixed inset-0 z-40 bg-slate-950/45 lg:hidden" aria-label="Close navigation drawer" onClick={closeDrawer} />}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[min(84vw,300px)] flex-col bg-[#103f2c] text-white transition-transform duration-200 lg:hidden ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[min(84vw,300px)] flex-col bg-[#0c2918] text-white transition-transform duration-200 lg:hidden ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}>
         {sideBar}
       </aside>
       <div className={`min-h-screen transition-[margin] duration-200 ${collapsed ? "lg:ml-[76px]" : "lg:ml-[270px]"}`}>
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-border bg-white/95 px-4 backdrop-blur sm:px-7">
+        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-border bg-white/90 px-4 backdrop-blur-md sm:px-7">
           <div className="flex items-center gap-3">
             <button className="btn btn-ghost btn-square lg:hidden" aria-label="Open dashboard navigation" onClick={() => setDrawerOpen(true)}><Menu size={21} /></button>
             <div className="hidden sm:block">

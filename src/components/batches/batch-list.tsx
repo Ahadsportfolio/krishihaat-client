@@ -108,28 +108,28 @@ export function BatchList() {
         <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">Explore upcoming harvests from farmer groups around Bangladesh. Filter by what you love, where it grows, and when it arrives.</p>
       </div>
 
-      <section className="mt-9 rounded-3xl border border-border bg-white p-4 shadow-sm sm:p-5" aria-label="Filter batches">
+      <section className="mt-9 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5" aria-label="Filter batches">
         <div className="grid gap-3 md:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(150px,1fr))]">
-          <label className="input input-bordered flex h-12 items-center gap-2 rounded-2xl border-border bg-white">
+          <label className="input input-bordered flex h-12 items-center gap-2 rounded-xl border-border bg-white">
             <Search size={18} className="text-muted" />
             <span className="sr-only">Search harvest batches</span>
             <input ref={searchInputRef} className="grow" type="search" defaultValue={searchParams.get("search") ?? ""} onChange={changeSearch} placeholder="Search crop or harvest..." />
           </label>
-          <label className="select select-bordered h-12 rounded-2xl border-border bg-white">
+          <label className="select select-bordered h-12 rounded-xl border-border bg-white">
             <span className="sr-only">Filter by crop category</span>
             <select value={searchParams.get("category") ?? ""} onChange={(event) => applyParam("category", event.target.value)}>
               <option value="">All categories</option>
               {categories.map((category) => <option key={category} value={category}>{category}</option>)}
             </select>
           </label>
-          <label className="select select-bordered h-12 rounded-2xl border-border bg-white">
+          <label className="select select-bordered h-12 rounded-xl border-border bg-white">
             <span className="sr-only">Filter by district</span>
             <select value={searchParams.get("district") ?? ""} onChange={(event) => applyParam("district", event.target.value)}>
               <option value="">All districts</option>
               {districts.map((district) => <option key={district} value={district}>{district}</option>)}
             </select>
           </label>
-          <label className="select select-bordered h-12 rounded-2xl border-border bg-white">
+          <label className="select select-bordered h-12 rounded-xl border-border bg-white">
             <span className="sr-only">Sort batches</span>
             <select value={searchParams.get("sort") ?? "newest"} onChange={(event) => applyParam("sort", event.target.value)}>
               <option value="newest">Newest first</option>
@@ -139,7 +139,7 @@ export function BatchList() {
             </select>
           </label>
         </div>
-        <div className="mt-3 flex items-center justify-between px-1 text-sm text-muted">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-muted">
           <span className="inline-flex items-center gap-2"><SlidersHorizontal size={15} />Search and filters update the harvest list</span>
           {hasFilters && <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 font-bold text-emerald hover:text-emerald-dark"><X size={15} />Clear filters</button>}
         </div>
@@ -162,11 +162,11 @@ export function BatchList() {
 
       {!loading && result && totalPages > 1 && (
         <nav aria-label="Batch pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)} className="btn btn-outline rounded-full border-border disabled:opacity-40">Previous</button>
+          <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)} className="btn btn-outline min-h-11 rounded-xl border-border disabled:opacity-40">Previous</button>
           {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
-            <button key={pageNumber} type="button" aria-current={page === pageNumber ? "page" : undefined} onClick={() => changePage(pageNumber)} className={`btn size-11 rounded-full border-0 ${page === pageNumber ? "bg-emerald text-white" : "bg-white text-slate hover:bg-emerald-soft"}`}>{pageNumber}</button>
+            <button key={pageNumber} type="button" aria-current={page === pageNumber ? "page" : undefined} onClick={() => changePage(pageNumber)} className={`btn size-11 rounded-xl border-0 ${page === pageNumber ? "bg-emerald text-white" : "bg-white text-slate hover:bg-emerald-soft"}`}>{pageNumber}</button>
           ))}
-          <button type="button" disabled={page >= totalPages} onClick={() => changePage(page + 1)} className="btn btn-outline rounded-full border-border disabled:opacity-40">Next</button>
+          <button type="button" disabled={page >= totalPages} onClick={() => changePage(page + 1)} className="btn btn-outline min-h-11 rounded-xl border-border disabled:opacity-40">Next</button>
         </nav>
       )}
     </div>

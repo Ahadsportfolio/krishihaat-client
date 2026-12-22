@@ -57,10 +57,10 @@ export function StatCard({
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-muted">{label}</p>
-          <p className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{value}</p>
+          <p className="tabular-nums mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{value}</p>
           {detail && <p className="mt-2 text-xs text-muted">{detail}</p>}
         </div>
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-emerald-soft text-emerald">{icon}</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-soft text-emerald">{icon}</span>
       </div>
     </article>
   );
@@ -95,7 +95,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 }
 
 export function TableShell({ children }: { children: ReactNode }) {
-  return <div className="overflow-x-auto rounded-3xl border border-border bg-white shadow-sm"><table className="table table-zebra min-w-[760px]">{children}</table></div>;
+  return <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm"><table className="table table-zebra min-w-[760px]">{children}</table></div>;
 }
 
 export function EmptyTableRow({ columns, message }: { columns: number; message: string }) {
@@ -114,7 +114,7 @@ export function FormField({
   return <label className={`form-control w-full ${className}`}><span className="label-text mb-1.5 font-semibold">{label}</span>{children}</label>;
 }
 
-export const inputClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
-export const selectClass = "w-full border border-slate-300 bg-white text-slate-900 rounded-lg px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700";
+export const inputClass = "w-full rounded-xl border border-border bg-white px-3.5 py-3 text-slate-900 transition focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/15";
+export const selectClass = "w-full rounded-xl border border-border bg-white px-3.5 py-3 text-slate-900 transition focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/15";
 export const textareaClass = "textarea textarea-bordered min-h-28 w-full rounded-xl border-border bg-white";
-export const tableHeadClass = "bg-emerald-50 text-xs font-bold uppercase tracking-wide text-slate";
+export const tableHeadClass = "bg-[#f3f7f2] text-xs font-bold uppercase tracking-wide text-slate";

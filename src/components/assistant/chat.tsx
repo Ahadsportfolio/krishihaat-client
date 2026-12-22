@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { ArrowRight, Bot, LoaderCircle, Send, Sparkles, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -87,15 +88,15 @@ export function HarvestChat() {
         </div>
         <div className="flex-1 space-y-5 overflow-y-auto p-5 sm:p-7" aria-live="polite">
           {messages.map((message, index) => (
-            <div className={`flex items-start gap-3 ${message.role === "user" ? "flex-row-reverse" : ""}`} key={`${message.role}-${index}`}>
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className={`flex items-start gap-3 ${message.role === "user" ? "flex-row-reverse" : ""}`} key={`${message.role}-${index}`}>
               <span className={`grid size-9 shrink-0 place-items-center rounded-full ${message.role === "user" ? "bg-amber-soft text-amber" : "bg-emerald-soft text-emerald"}`}>{message.role === "user" ? <UserRound size={17} /> : <Bot size={17} />}</span>
               <div className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-7 ${message.role === "user" ? "rounded-tr-sm bg-emerald text-white" : "rounded-tl-sm bg-[#f4f7f2] text-slate"}`}>
                 <p className="whitespace-pre-wrap">{message.content}</p>
                 {message.recommendedBatches?.length ? <div className="mt-4 space-y-2">{message.recommendedBatches.map((batch) => <Link key={batch.id} href={`/batches/${batch.id}`} className="flex items-center justify-between gap-4 rounded-xl border border-emerald/15 bg-white p-3 text-left hover:border-emerald/40"><span><span className="block font-bold text-emerald-dark">{batch.title}</span><span className="text-xs text-muted">{batch.cropName} · {batch.district} · ৳{batch.pricePerKg}/kg</span></span><ArrowRight size={16} className="shrink-0 text-emerald" /></Link>)}</div> : null}
               </div>
-            </div>
+            </motion.div>
           ))}
-          {loading && <div className="flex items-center gap-3 text-sm text-muted"><span className="grid size-9 place-items-center rounded-full bg-emerald-soft text-emerald"><LoaderCircle size={17} className="animate-spin" /></span>Finding a helpful answer…</div>}
+          {loading && <div className="flex items-center gap-3 text-sm text-muted"><span className="grid size-9 place-items-center rounded-full bg-emerald-soft text-emerald"><LoaderCircle size={17} className="animate-spin" /></span><span className="rounded-2xl rounded-tl-sm bg-[#f4f7f2] px-4 py-3">Finding a helpful answer<span className="inline-flex w-5 justify-start"><motion.span animate={{ opacity: [0.25, 1, 0.25] }} transition={{ duration: 1.2, repeat: Infinity }}>…</motion.span></span></span></div>}
           {error && <div role="alert" className="ml-12 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"><p className="font-bold">We couldn’t get an answer just now.</p><p className="mt-1">{error}</p><button type="button" onClick={() => setError("")} className="mt-2 font-bold underline">Dismiss</button></div>}
           {messages.length === 1 && <div className="ml-12"><p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Try asking</p><div className="flex flex-wrap gap-2">{suggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => void sendMessage(suggestion)} className="rounded-full border border-border bg-white px-3 py-2 text-xs font-semibold text-slate hover:border-emerald/40 hover:bg-emerald-50">{suggestion}</button>)}</div></div>}
         </div>
