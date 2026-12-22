@@ -3,8 +3,13 @@
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 
+const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+if (!authUrl) {
+  throw new Error("NEXT_PUBLIC_AUTH_URL must be configured");
+}
+
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_AUTH_URL ?? "http://localhost:5000",
+  baseURL: authUrl,
   plugins: [
     inferAdditionalFields({
       user: {
