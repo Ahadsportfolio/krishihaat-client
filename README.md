@@ -1,64 +1,92 @@
 # KrishiHaat Client
 
-KrishiHaat is a farm-to-home harvest pre-order marketplace for Bangladesh. Buyers discover seasonal produce from verified farmer groups, pre-order by weight, pay through SSLCommerz, and track delivery. Operators manage harvest batches; admins verify operators and oversee the marketplace.
+KrishiHaat is a full-stack farm-to-home harvest pre-order marketplace for Bangladesh. It connects buyers with verified farmer groups, supports SSLCommerz payments, and provides dedicated dashboards for buyers, operators, and administrators.
 
-## Live site
+## Live Deployment
 
-- Client: `https://<your-client-domain>`
-- Server API: `https://<your-server-domain>`
-- GitHub repositories: add the client and server repository URLs before submission.
-
-## Demo accounts
-
-These are dedicated seed-only accounts. All use **`HarvestDemo2026!`**.
-
-| Role | Email |
+| Resource | URL |
 | --- | --- |
-| Admin | `admin@krishihaat.demo` |
-| Verified operator | `barind@krishihaat.demo` |
-| Verified operator | `sundarbans@krishihaat.demo` |
-| Buyer | `buyer.one@krishihaat.demo` |
-| Buyer | `buyer.two@krishihaat.demo` |
-| Unverified operator (verification-flow demo) | `pending.operator@krishihaat.demo` |
+| Client | https://ahadsportfolio-krishihaat-client.vercel.app |
+| Server API | https://krishihaat-server-iota.vercel.app |
+| API health | https://krishihaat-server-iota.vercel.app/api/health |
+| Server repository | https://github.com/Ahadsportfolio/krishihaat-server |
+| Client repository | https://github.com/Ahadsportfolio/krishihaat-client |
 
-The demo accounts are created by the server seed script. The live site must be connected to the seeded database for these credentials to work.
+## Demo Accounts
+
+All demo accounts use the dedicated password `HarvestDemo2026!`.
+
+| Role | Email | Password | Intended use |
+| --- | --- | --- | --- |
+| Admin | `admin@krishihaat.demo` | `HarvestDemo2026!` | Crops, operator verification, batches, payments, and analytics |
+| Verified operator | `barind@krishihaat.demo` | `HarvestDemo2026!` | Create batches and manage orders/status |
+| Verified operator | `sundarbans@krishihaat.demo` | `HarvestDemo2026!` | Alternate operator dashboard |
+| User / buyer | `buyer.one@krishihaat.demo` | `HarvestDemo2026!` | Pre-order, checkout, and order history |
+| User / buyer | `buyer.two@krishihaat.demo` | `HarvestDemo2026!` | Alternate buyer account |
+| Unverified operator | `pending.operator@krishihaat.demo` | `HarvestDemo2026!` | Verification-banner and approval-flow demo |
+
+These accounts are created by the idempotent server seed script. They work only when the client is connected to the seeded database.
 
 ## Features
 
-- Responsive public marketplace, animated harvest cards, category and district browsing, and detailed batch pages.
-- BetterAuth login/registration, JWT-protected dashboards for buyers, operators, and admins, and profile management.
-- Buyers can view order and payment history; verified operators manage batches and fulfilment; admins manage crops and operator verification and review analytics.
-- Server-grounded Harvest Assistant: the AI answers harvest and shopping questions using current crop and batch data, then links recommendations to real available batches. Gemini runs only on the server; the client sends prompts to the KrishiHaat API.
-- SSLCommerz payment flow with server-side amount calculation and atomic inventory reservation after payment validation.
+- Sticky, responsive navigation with active route highlighting and mobile menu
+- Role-aware navbar and authenticated profile dropdown
+- Animated hero and harvest batch cards
+- Search, category, district, and sort controls synchronized with the URL
+- MongoDB-backed pagination with nine batches per page
+- Batch details, sold-out state, live total calculation, and pre-order form
+- Buyer, operator, and admin dashboards
+- Operator verification and crop/batch lifecycle management
+- Server-grounded Harvest Assistant powered by Gemini
+- SSLCommerz payment flow and payment/order history
+- Recharts analytics, Sonner toasts, loading states, custom 404 page, and confirmation modals
+- Reload-safe route and role handling
 
-### Challenge 1 — Search, filters, and sort
+## Assignment Challenges
 
-Batch search, category/district filters, and sort are sent as URL-synced query parameters and evaluated by MongoDB on the server.
+### Challenge 1 — Search, filters, and sorting
+
+`/batches` sends `search`, `category`, `district`, and `sort` as URL query parameters. MongoDB applies the query and changing a filter resets `page` to `1`.
 
 ### Challenge 2 — Authentication and authorization
 
-Protected API calls use a bearer JWT and server-side role checks. Registration cannot assign the admin role.
+Registration accepts only `user` or `operator`. Protected API requests use signed JWTs, while the server independently verifies the authenticated email and role.
 
-### Challenge 3 — Pagination
+### Challenge 3 — Server-side pagination
 
-The batch API returns nine results per page. Search/filter/sort changes reset the page, and the URL preserves the current selection.
+Batch listings are paginated in MongoDB with a default limit of nine results. Filter changes reset pagination and selected controls remain in the URL.
 
 ### Challenge 4 — Overselling prevention
 
-After SSLCommerz validates a payment, the server conditionally decrements inventory atomically. If inventory is no longer available, the order is marked cancelled/refund-pending while the valid payment record is retained.
+After SSLCommerz validation, the server conditionally decrements inventory with an atomic batch update. If the stock condition fails, the order becomes `cancelled` with `refund_pending` while the valid payment record remains.
 
-## Main client packages
+## AI Harvest Assistant
 
-- Next.js 16, React 19, TypeScript
-- Tailwind CSS 4, DaisyUI
+The client sends questions to the KrishiHaat server. The server loads current crops and available batches, sends database-grounded context to Gemini, and returns a reply plus matching batch recommendations. Gemini credentials and SDK calls remain server-side.
+
+## Tech Stack
+
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Tailwind CSS 4 and DaisyUI
 - BetterAuth
-- Framer Motion, Lucide React
-- Recharts, Sonner
-- Inter and Plus Jakarta Sans font packages
+- Framer Motion and Lucide React
+- Recharts
+- Sonner
+- Inter and Plus Jakarta Sans
 
-## Local setup
+## Project Structure
 
-Requirements: Node.js 20+ and the KrishiHaat server running locally.
+```text
+src/
+├── app/                 # App Router pages and layouts
+├── components/          # Public, auth, dashboard, and UI components
+└── lib/                 # API, auth, districts, and shared types
+```
+
+## Local Setup
+
+**Requirements:** Node.js 20+ and the KrishiHaat server.
 
 1. Install dependencies:
 
@@ -66,7 +94,13 @@ Requirements: Node.js 20+ and the KrishiHaat server running locally.
    npm install
    ```
 
-2. Copy `../templates/client.env.local.example` to `.env.local` and set:
+2. Copy the environment template:
+
+   ```bash
+   copy ..\templates\client.env.local.example .env.local
+   ```
+
+3. Configure local public URLs:
 
    ```dotenv
    NEXT_PUBLIC_API_URL=http://localhost:5000/api
@@ -74,15 +108,17 @@ Requirements: Node.js 20+ and the KrishiHaat server running locally.
    NEXT_PUBLIC_SITE_URL=http://localhost:3000
    ```
 
-3. Start the Next.js development server:
+4. Start the client:
 
    ```bash
    npm run dev
    ```
 
-4. Open `http://localhost:3000`.
+5. Open http://localhost:3000.
 
-Useful checks:
+Do not place MongoDB, JWT, SSLCommerz, or Gemini secrets in `NEXT_PUBLIC_*` variables.
+
+## Validation
 
 ```bash
 npm run lint
@@ -90,4 +126,13 @@ npm run typecheck
 npm run build
 ```
 
-See [the server README](../server/README.md) for API setup, database configuration, and seeding demo data.
+## Submission Quick Test
+
+1. Open the live site and verify public batches and batch details.
+2. Sign in with `buyer.one@krishihaat.demo`.
+3. Open `/batches`, test search/filter/sort and reload URLs.
+4. Sign in with `barind@krishihaat.demo` to test verified operator tools.
+5. Sign in with `admin@krishihaat.demo` to test crops, verification, and analytics.
+6. Test reloads for public and role dashboard routes.
+
+See the [server README](../server/README.md) for API setup and database seeding.
